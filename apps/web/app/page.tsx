@@ -1,102 +1,87 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+"use client";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
-
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+import Link from "next/link";
+import { Button } from "@tech-debt-radar/ui";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen px-6 py-10">
+      <main className="app-shell grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <section>
+          <span className="eyebrow mb-5">Engineering Health</span>
+          <h1 className="section-title mb-5 max-w-3xl">
+            See the debt slowing your team before it becomes delivery drag.
+          </h1>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
+          <p className="max-w-2xl text-base text-[color:var(--muted-foreground)] md:text-lg">
+            Track, prioritise, and move technical debt through a workflow that
+            feels closer to shipping software than maintaining a spreadsheet.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/login" className="inline-flex">
+              <Button className="min-w-40" variant="primary">Sign in</Button>
+            </Link>
+            <Link href="/register" className="inline-flex">
+              <Button variant="ghost" className="min-w-40">
+                Create account
+              </Button>
+            </Link>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3 text-sm text-[color:var(--muted-foreground)]">
+            <span className="status-chip">Team visibility</span>
+            <span className="status-chip">Prioritisation</span>
+            <span className="status-chip">Kanban workflow</span>
+          </div>
+        </section>
+
+        <section className="glass-panel p-6 md:p-8">
+          <div className="flex items-center justify-between">
+            <span className="eyebrow">Radar Snapshot</span>
+            <span className="status-chip">7 active items</span>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="metric-card p-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-[color:var(--muted-foreground)]">
+                Critical Debt
+              </p>
+              <p className="mt-3 text-3xl font-semibold">12</p>
+            </div>
+            <div className="metric-card p-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-[color:var(--muted-foreground)]">
+                Planned This Sprint
+              </p>
+              <p className="mt-3 text-3xl font-semibold">5</p>
+            </div>
+            <div className="metric-card p-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-[color:var(--muted-foreground)]">
+                Avg. Impact
+              </p>
+              <p className="mt-3 text-3xl font-semibold">4.1</p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4">
+            {[
+              { title: "Authentication cookie cleanup", status: "In Progress", area: "backend" },
+              { title: "Slow dashboard queries", status: "Planned", area: "infra" },
+              { title: "Legacy form validation", status: "Backlog", area: "frontend" },
+            ].map((preview) => (
+              <div key={preview.title} className="metric-card flex items-center justify-between gap-4 p-4">
+                <div>
+                  <p className="font-medium">{preview.title}</p>
+                  <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">
+                    {preview.area}
+                  </p>
+                </div>
+                <span className="status-chip">{preview.status}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
-      </footer>
     </div>
   );
 }

@@ -1,0 +1,1 @@
+declare module '@tech-debt-radar/ui';

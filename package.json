@@ -1,10 +1,21 @@
 {
   "name": "tech-debt-radar",
   "private": true,
+   "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "build:web": "pnpm --filter web build",
+    "build:api": "pnpm --filter api build",
+    "test": "turbo run test",
     "lint": "turbo run lint",
+
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
